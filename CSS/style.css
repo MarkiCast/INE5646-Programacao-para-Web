@@ -426,6 +426,42 @@ section h2 {
     animation: pulse 1s infinite;
 }
 
+/* Dama (peça promovida) */
+.piece.king {
+    font-size: 24px;
+    font-weight: bold;
+    color: #FFD700;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Movimentos possíveis */
+.square.possible-move {
+    background-color: rgba(255, 215, 0, 0.3) !important;
+    border: 2px solid #FFD700;
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 5px rgba(255, 215, 0, 0.5); }
+    to { box-shadow: 0 0 15px rgba(255, 215, 0, 0.8); }
+}
+
+/* Indicativo da última jogada */
+.square.last-move {
+    border: 3px solid #00ff88;
+    box-shadow: 0 0 10px #00ff88;
+    animation: lastMoveGlow 2s ease-in-out;
+}
+
+@keyframes lastMoveGlow {
+    0% { box-shadow: 0 0 10px #00ff88; }
+    50% { box-shadow: 0 0 20px #00ff88, 0 0 30px #00ff88; }
+    100% { box-shadow: 0 0 10px #00ff88; }
+}
+
 @keyframes pulse {
     0%, 100% { box-shadow: 0 0 0 3px #ffd700; }
     50% { box-shadow: 0 0 0 6px rgba(255, 215, 0, 0.5); }

@@ -11,7 +11,7 @@ browser="firefox" # firefox firefox-esr google-chrome
 
 # checa as dependências
 check_dependencies() {
-    for dep in php lsof xterm firefox-esr; do
+    for dep in php lsof xterm firefox; do
         if ! command -v $dep > /dev/null 2>&1; then
             echo ":: $dep não encontrado. Instalando $dep..."
             sudo apt install $dep -y || { echo "Falha ao instalar $dep. Saindo..."; exit 1; }
@@ -145,14 +145,12 @@ main() {
 # verifica se o script foi iniciado no xterm
 if [[ -z "$TERMINAL_EXECUTED" ]]; then
     export TERMINAL_EXECUTED=1
-    xterm -geometry 110x10+0+0 -hold -e "bash $PWD/$EXECUTABLE_NAME"
+    xterm -geometry 110x10+0+0 -hold -e "bash "$PWD"/$EXECUTABLE_NAME"
     exit 0
 fi
 
 # invoca a função principal
 main
-
-
 
 # caso queira manter o apache2 instalado, mas evitar incialização automática:
 

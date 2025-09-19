@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jogo de Damas Online - Jogue Agora!</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="CSS/style.css">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -275,110 +275,6 @@
         </div>
     </footer>
 
-    <script>
-        // Inicialização básica do jogo
-        let currentPlayer = 'red';
-        let gameBoard = [];
-        let selectedPiece = null;
-        
-        // Função para criar o tabuleiro
-        function criarTabuleiro() {
-            const board = document.getElementById('tabuleiro');
-            board.innerHTML = '';
-            
-            for (let row = 0; row < 8; row++) {
-                for (let col = 0; col < 8; col++) {
-                    const square = document.createElement('div');
-                    square.className = 'square';
-                    square.dataset.row = row;
-                    square.dataset.col = col;
-                    
-                    // Alternar cores das casas
-                    if ((row + col) % 2 === 0) {
-                        square.classList.add('light');
-                    } else {
-                        square.classList.add('dark');
-                        
-                        // Adicionar peças iniciais
-                        if (row < 3) {
-                            const piece = document.createElement('div');
-                            piece.className = 'piece red';
-                            piece.onclick = () => selecionarPeca(piece, row, col);
-                            square.appendChild(piece);
-                        } else if (row > 4) {
-                            const piece = document.createElement('div');
-                            piece.className = 'piece black';
-                            piece.onclick = () => selecionarPeca(piece, row, col);
-                            square.appendChild(piece);
-                        }
-                    }
-                    
-                    square.onclick = () => moverPeca(row, col);
-                    board.appendChild(square);
-                }
-            }
-        }
-        
-        // Função para selecionar uma peça
-        function selecionarPeca(piece, row, col) {
-            // Remover seleção anterior
-            document.querySelectorAll('.piece.selected').forEach(p => p.classList.remove('selected'));
-            
-            // Verificar se é a vez do jogador correto
-            if ((currentPlayer === 'red' && piece.classList.contains('red')) ||
-                (currentPlayer === 'black' && piece.classList.contains('black'))) {
-                piece.classList.add('selected');
-                selectedPiece = { piece, row, col };
-            }
-        }
-        
-        // Função para mover uma peça (implementação básica)
-        function moverPeca(targetRow, targetCol) {
-            if (!selectedPiece) return;
-            
-            const targetSquare = document.querySelector(`[data-row="${targetRow}"][data-col="${targetCol}"]`);
-            
-            // Verificar se a casa está vazia e é uma casa escura
-            if (targetSquare.classList.contains('dark') && !targetSquare.querySelector('.piece')) {
-                // Mover a peça
-                targetSquare.appendChild(selectedPiece.piece);
-                selectedPiece.piece.classList.remove('selected');
-                
-                // Alternar jogador
-                currentPlayer = currentPlayer === 'red' ? 'black' : 'red';
-                atualizarInterface();
-                
-                selectedPiece = null;
-            }
-        }
-        
-        // Função para atualizar a interface
-        function atualizarInterface() {
-            const playerIndicator = document.querySelector('.player-indicator');
-            playerIndicator.textContent = currentPlayer === 'red' ? 'Vermelho' : 'Preto';
-            playerIndicator.className = `player-indicator player-${currentPlayer}`;
-        }
-        
-        // Função para novo jogo
-        function novoJogo() {
-            currentPlayer = 'red';
-            selectedPiece = null;
-            criarTabuleiro();
-            atualizarInterface();
-            document.getElementById('score-red').textContent = '12';
-            document.getElementById('score-black').textContent = '12';
-        }
-        
-        // Função para reiniciar jogo
-        function reiniciarJogo() {
-            novoJogo();
-        }
-        
-        // Inicializar o jogo quando a página carregar
-        document.addEventListener('DOMContentLoaded', function() {
-            criarTabuleiro();
-            atualizarInterface();
-        });
-    </script>
+    <script src="JS/game.js"></script>
 </body>
 </html>

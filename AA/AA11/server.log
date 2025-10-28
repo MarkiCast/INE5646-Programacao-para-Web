@@ -1,0 +1,2 @@
+nohup: ignoring input
+sudo: unable to execute /usr/bin/nohup: Broken pipe

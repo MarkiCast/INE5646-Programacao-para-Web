@@ -60,7 +60,7 @@ kill_processes() {
 # inicia o servidor PHP
 start_php_server() {
     echo "Iniciando o servidor PHP..."
-    php -S $IP:$PORT -t $PWD > $LOG_FILE 2>&1 &
+    php -S $IP:$PORT -t "$PWD" > $LOG_FILE 2>&1 &
     PHP_PID=$!  # Pega o PID do processo PHP
     echo "Servidor PHP iniciado com PID $PHP_PID"
     sleep $t

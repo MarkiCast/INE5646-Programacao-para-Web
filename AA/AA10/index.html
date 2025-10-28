@@ -17,11 +17,12 @@
 
     <title>Prática JavaScript Runtime & Async</title>
 
+    <script src ="js/script.js"> </script>
+
     <script>
         hljs.highlightAll();
         hljs.initLineNumbersOnLoad();
     </script>
-
 </head>
 <body>
     
@@ -50,26 +51,6 @@ Em especial, sugiro os exercícios 1, 2, 9, 30, 45 e 73.</p>
             <li>a=11, b=25, f=subtrai</li>
         </ul>
     </p>
-    
-    <script>
-        console.log("=== EXERCÍCIO 1 ===");
-        
-        function calculadora(a, b, f) {
-            return f(a, b);
-        }
-
-        function soma(a, b) {
-            return a + b;
-        }
-
-        function subtrai(a, b) {
-            return a - b;
-        }
-
-        // Testando conforme solicitado
-        console.log("calculadora(31, 12, soma):", calculadora(31, 12, soma)); // 43
-        console.log("calculadora(11, 25, subtrai):", calculadora(11, 25, subtrai)); // -14
-    </script>
 </div>
 
 <div class="questao">
@@ -82,22 +63,6 @@ console.log("Iniciei")
 setTimeout(callback, 5000);
 console.log("Estou após o setTimeout")
 </code></pre>
-
-<script>
-    console.log("=== EXERCÍCIO 2 ===");
-    console.log("Resposta esperada:");
-    console.log("1. 'Iniciei'");
-    console.log("2. 'Estou após o setTimeout'");
-    console.log("3. (após 5 segundos) 'Estou na função de callback'");
-
-    console.log("\nExecutando o código:");
-    var callback = function() {
-        console.log("Estou na função de callback");
-    }    
-    console.log("Iniciei");
-    setTimeout(callback, 5000);
-    console.log("Estou após o setTimeout");
-</script>
 </div>
 
 <div class="questao">
@@ -109,61 +74,13 @@ console.log("Estou após o setTimeout")
 console.log("Olá")
 consoleAtrasado("Teste", 10000)
 console.log("Bye")
-</code></pre>
-
-<script>
-    console.log("=== EXERCÍCIO 3 ===");
-    console.log("Resposta esperada:");
-    console.log("1. 'Olá' (imediato)");
-    console.log("2. 'Teste' (imediato - ERRO! deveria ser após atraso)");
-    console.log("3. 'Bye' (imediato)");
-    console.log("O problema é que console.log(mensagem) é executado imediatamente");
-    console.log("em vez de ser passado como callback para setTimeout");
-
-    console.log("\nExecutando o código:");
-    function consoleAtrasado(mensagem, atraso) {
-        setTimeout(console.log(mensagem), atraso);
-    }
-    console.log("Olá");
-    consoleAtrasado("Teste", 10000);
-    console.log("Bye");
-</script> 
+</code></pre> 
 </div>
 
 <div class="questao">
     <h2>Exercício 4. Correção de código</h2>
 
     <p>Corrija o código do exercício 3 para que a mensagem passada como parâmetro seja exibida no console apenas após o atraso.</p>
-
-<pre><code>function consoleAtrasado(msg, tempo) {
-    setTimeout(function() {
-        console.log(msg);
-    }, tempo);
-}
-
-console.log("Hi")
-consoleAtrasado("Teste", 10000)
-console.log("Bye")
-</code></pre>
-
-<script>
-    console.log("=== EXERCÍCIO 4 ===");
-    console.log("Resposta esperada:");
-    console.log("1. 'Hi' (imediato)");
-    console.log("2. 'Bye' (imediato)");
-    console.log("3. (após 10 segundos) 'Teste'");
-
-    console.log("\nExecutando o código:");
-    function consoleAtrasado(msg, tempo) {
-        setTimeout(function() {
-            console.log(msg);
-        }, tempo);
-    }
-
-    console.log("Hi");
-    consoleAtrasado("Teste", 10000);
-    console.log("Bye");
-</script>
 </div>
 
 
@@ -189,28 +106,6 @@ olaETchau()
 </code></pre>
     
     <p>Como os códigos estão diferentes, eles pediram a sua opinião para dizer qual dos dois funciona. Qual deles está certo?</p>
-
-    <script>
-        console.log("=== EXERCÍCIO 5 ===");
-        console.log("Resposta:");
-        console.log("AMBOS os códigos funcionam corretamente!");
-        console.log("Ambos imprimem 'Olá' imediatamente e 'Tchau' após 2 segundos");
-        console.log("A ordem das linhas não importa porque setTimeout é assíncrono");
-
-        console.log("\nTestando o primeiro código:");
-        const olaTchau = () => {
-            console.log("Olá (código 1)");
-            setTimeout(() => console.log("Tchau (código 1)"), 2000);
-        }
-        olaTchau();
-
-        console.log("\nTestando o segundo código:");
-        const olaETchau = () => {
-            setTimeout(() => console.log("Tchau (código 2)"), 2000);
-            console.log("Olá (código 2)");
-        }
-        olaETchau();
-    </script>
 </div>
 
 <div class="questao">
@@ -221,44 +116,16 @@ for (let i = 0; i < 10; i++) {
     resolverEm1s.then(() => console.log("oi"))            
 }
 </code></pre>
-
-<script>
-    console.log("=== EXERCÍCIO 6 ===");
-    console.log("Resposta esperada:");
-    console.log("Após 1 segundo, a palavra 'oi' será impressa 10 vezes");
-    console.log("Isso acontece porque todos os .then() são anexados à mesma Promise");
-    console.log("Quando a Promise resolve, todos os callbacks são executados");
-
-    console.log("\nExecutando o código:");
-    const resolverEm1s = new Promise(resolve => setTimeout(resolve, 1000));
-    for (let i = 0; i < 10; i++) {
-        resolverEm1s.then(() => console.log("oi"));            
-    }
-</script>
 </div>
 
 <div class="questao">
     <h2>Exercício 7. Qual a saída no console?</h2>
 
-<pre><code>const resolverEm1s = new Promise(resolve => setTimeout(resolve, 1000))
+<pre><code>const resolverEm1s = new Promise(resolve => setTimeout(resolve, 1000));
 for (let i = 0; i < 10; i++) {
     resolverEm1s.then(() => console.log(i))            
 }
 </code></pre>
-
-<script>
-    console.log("=== EXERCÍCIO 7 ===");
-    console.log("Resposta esperada:");
-    console.log("Após 1 segundo, os números 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 serão impressos");
-    console.log("Isso acontece porque 'let' cria um novo escopo para cada iteração do loop");
-    console.log("Cada callback captura o valor correto de 'i' para sua iteração");
-
-    console.log("\nExecutando o código:");
-    const resolverEm1s2 = new Promise(resolve => setTimeout(resolve, 1000));
-    for (let i = 0; i < 10; i++) {
-        resolverEm1s2.then(() => console.log(i));            
-    }
-</script>
 </div>
 
 <div class="questao">
@@ -278,55 +145,11 @@ function p() {
 }        
 p()
 </code></pre>
-
-    <script>
-        console.log("=== EXERCÍCIO 8 ===");
-        console.log("Resposta esperada:");
-        console.log("Os números 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 serão impressos");
-        console.log("Cada número será impresso com 1 segundo de intervalo");
-        console.log("A função recursiva p() cria uma cadeia de Promises");
-
-        console.log("\nExecutando o código:");
-        let i=0;
-        let max = 10;
-        function p() {
-            pp = new Promise(resolve => setTimeout(resolve, 1000));
-            pp.then(() => {
-                console.log(i++);
-                if (i < max) {
-                    return p();
-                }
-            });
-            return pp;
-        }        
-        p();
-    </script>
 </div>
 
 <div class="questao">
     <h2>Exercício 9. Modificação de código</h2>
     <p>Modifique o código da questão 8 para usar async/await.</p>
-
-    <script>
-        console.log("=== EXERCÍCIO 9 ===");
-        console.log("Código modificado usando async/await:");
-
-        console.log("\nExecutando o código com async/await:");
-        let i2 = 0;
-        let max2 = 10;
-        
-        async function p2() {
-            await new Promise(resolve => setTimeout(resolve, 1000));
-            console.log(i2++);
-            if (i2 < max2) {
-                return await p2();
-            }
-        }
-        
-        p2();
-        
-        console.log("Os números 0-9 serão impressos com 1 segundo de intervalo usando async/await!");
-    </script>
 </div>
 
 </body>
